@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mozilla Detection & Redirect (BOM Example)</title>
+</head>
+<body>
+    <h1>Checking Your Browser...</h1>
+    <p>This page uses BOM to detect Mozilla and redirect if matched.</p>
+
+    <!-- JavaScript will handle detection of Browser Mozilla Firefox and redirect below -->
+    <script>
+        window.onload = function() {
+            let userAgent = navigator.userAgent;
+            
+            if (userAgent.includes("Mozilla")) {
+                location.href = "https://www.luontoon.fi/fi/kohteet/urho-kekkosen-kansallispuisto/palvelut/yopyminen";  
+            } else {
+                document.write("<p style='color: red; font-weight: bold;'>No Firefox Browser detected. Staying on this page. </p>");
+
+            }
+        };
+    </script>
+</body>
+</html>
